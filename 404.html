@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found, Quantum physics, live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:grid;align-content:center;gap:20px;padding:0 max(24px,6vw);background:#000;color:#fff;font:400 1.2rem/1.5 Verdana,system-ui,sans-serif}
+h1{margin:0;font-size:clamp(2.4rem,8vw,6rem);line-height:1;letter-spacing:-.03em}
+p{margin:0;max-width:36em;color:#d6d0dc}
+a{color:#fff;font-weight:700}
+i{position:fixed;top:0;height:26vh;width:3px;background:var(--c);box-shadow:0 0 24px 4px var(--c)}
+</style>
+</head>
+<body>
+<i style="left:8%;--c:#e8202a"></i><i style="left:27%;--c:#ff7a1a"></i><i style="left:44%;--c:#ffd21a"></i><i style="left:58%;--c:#3fdc4a"></i><i style="left:73%;--c:#1fb6ff"></i><i style="left:91%;--c:#8a4dff"></i>
+<h1>Not found here</h1>
+<p>We measured, and there is no page at this address. Unlike an electron, it won't turn up if you look again.</p>
+<p><a id="home" href="/">Go to the start</a></p>
+<script>
+/* on project hosting such as name.github.io/quantum/ the site lives one folder down */
+if (/\.github\.io$/.test(location.hostname)) document.getElementById('home').href = '/' + location.pathname.split('/')[1] + '/';
+</script>
+</body>
+</html>

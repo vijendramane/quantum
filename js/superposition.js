@@ -61,14 +61,14 @@
 
   /* ---- qubit ---- */
   let th = Math.PI / 2, ph = 0.6, goal = null, view = 0.42, hist = null, snap = 0;
-  const p0 = () => Math.cos(th / 2) ** 2;
+  /* the arrow may still be swinging, but the state has already changed */
+  const p0 = () => Math.cos((goal ? goal[0] : th) / 2) ** 2;
   const sim = Q.sim('c-bloch', {
     step(dt) {
       if (goal) {
         const k = 1 - Math.exp(-dt * 11);
         th += (goal[0] - th) * k; ph += (goal[1] - ph) * k;
-        if (Math.abs(goal[0] - th) < 0.004) { [th, ph] = goal; goal = null; }
-        odds();
+        if (Math.abs(goal[0] - th) + Math.abs(goal[1] - ph) < 0.006) { [th, ph] = goal; goal = null; }
       } else if (!held && th > 0.05 && th < 3.09) ph += dt * 0.25;     /* free precession */
       snap = Math.max(0, snap - dt * 1.6);
     },
@@ -139,7 +139,7 @@
     if (!d) return;
     e.preventDefault(); goal = null; hist = null; th = Q.clamp(th + d[0], 0, Math.PI); ph += d[1]; odds(); tell(); sim.dirty = true;
   });
-  const go = (t, f) => { goal = [t, f]; sim.kick(1.6); };
+  const go = (t, f) => { ph = f + Math.atan2(Math.sin(ph - f), Math.cos(ph - f)); goal = [t, f]; odds(); sim.kick(1.6); };
   Q.click('bl-meas', () => {
     const was = Math.round(p0() * 100), one = Math.random() > p0();
     hist = null; snap = 1; go(one ? Math.PI : 0, ph);

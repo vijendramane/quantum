@@ -10,15 +10,15 @@
   let at = 2, from = 2, move = 1, queue = [], flights = [], burnt = { 656.3: 0.7, 486.1: 0.4 }, compare = 'H', idle = 0, hold = 0;
 
   const seen = nm => nm > 380 && nm < 750;
-  const jump = to => {
+  const jump = (to, idle) => {
     from = at; at = to; move = 0;
     const nm = Phys.jumpWavelength(from, to), down = to < from;
     if (down) {
       flights.push({ nm, t: 0, from, to, out: true });
-      Q.say('at-say', `Fell from level ${from} to ${to}. Out came one photon of ${nm.toFixed(0)} nm, ${seen(nm) ? colour(nm) : nm < 380 ? 'ultraviolet, too energetic to see' : 'infrared, too weak to see'}.`);
+      Q.say('at-say', `Fell from level ${from} to ${to}. Out came one photon of ${nm.toFixed(0)} nm, ${seen(nm) ? colour(nm) : nm < 380 ? 'ultraviolet, too energetic to see' : 'infrared, too weak to see'}.`, idle);
     } else {
       flights.push({ nm, t: 0, from, to, out: false });
-      Q.say('at-say', `Climbed from level ${from} to ${to} by swallowing a ${nm.toFixed(0)} nm photon.`);
+      Q.say('at-say', `Climbed from level ${from} to ${to} by swallowing a ${nm.toFixed(0)} nm photon.`, idle);
     }
     mark();
   };
@@ -40,7 +40,7 @@
       if (move >= 1 && queue.length && idle > 0.75) { idle = 0; const q = queue.shift(); if (q !== at) jump(q); }
       else if (!queue.length && hold < 0 && idle > 1.5 && !Q.paused) {
         idle = 0;
-        jump(at <= 2 && (at === 1 || Math.random() < 0.75) ? 3 + (Math.random() * 4 | 0) : at > 2 ? (Math.random() < 0.8 ? 2 : 1) : 1);
+        jump(at <= 2 && (at === 1 || Math.random() < 0.75) ? 3 + (Math.random() * 4 | 0) : at > 2 ? (Math.random() < 0.8 ? 2 : 1) : 1, true);
       }
       flights = flights.filter(f => {
         f.t += dt * (f.out ? 0.85 : 2.2);
@@ -89,18 +89,25 @@
     }
   });
   const send = (...q) => { hold = 7; queue.push(...q); idle = 9; sim.kick(2 + q.length * 1.8); };
-  for (const b of btns) b.addEventListener('click', () => send(+b.dataset.level));
-  for (let n = 1; n < 7; n++) Q.actions['lvl' + n] = () => send(n);
+  const only = (...q) => {
+    queue = [];
+    if (q.length === 1 && q[0] === at) { hold = 7; return Q.say('at-say', `The electron is already on level ${at}.`); }
+    send(...q);
+  };
+  for (const b of btns) b.addEventListener('click', () => only(+b.dataset.level));
+  /* "Try this" buttons press several levels in one go: the first press clears the queue, the rest join it */
+  let pressed = -1e4;
+  for (let n = 1; n < 7; n++) Q.actions['lvl' + n] = () => { const now = performance.now(); if (now - pressed > 50) queue = []; pressed = now; send(n); };
   sim.el.addEventListener('click', e => {
     const G = sim.geo(), y = e.offsetY;
     if (y > G.strip.y - 20) return;
-    send([1, 2, 3, 4, 5, 6].reduce((b, n) => Math.abs(G.y(n) - y) < Math.abs(G.y(b) - y) ? n : b));
+    only([1, 2, 3, 4, 5, 6].reduce((b, n) => Math.abs(G.y(n) - y) < Math.abs(G.y(b) - y) ? n : b));
   });
   Q.click('at-zap', () => {
     const q = [4 + (Math.random() * 3 | 0)];
     let n = q[0];
     while (n > 1) { n = n > 2 && Math.random() < 0.55 ? 2 : 1 + (Math.random() * (n - 1) | 0); q.push(n); }
-    send(...q);
+    only(...q);
   });
   Q.radio('at-el', (v, first) => { compare = v; first || sim.kick(1); });
   mark();

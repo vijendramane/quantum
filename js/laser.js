@@ -1,7 +1,7 @@
 /* A laser: excited atoms, two mirrors, and photons that copy themselves. */
 {
-  let power = 0.3, atoms = [], photons = [], beam = [], out = 0;
-  const MAX = 240;
+  let power = 0.6, atoms = [], photons = [], beam = [], out = 0, avg = 0, stage = 0;
+  const MAX = 240, PUMP = 30;
   const sim = Q.sim('c-laser', {
     geo() { const { w, h } = this, x0 = w * 0.04, x1 = w * 0.7; return { x0, x1, y0: h * 0.2, y1: h * 0.8 }; },
     resize() {
@@ -11,10 +11,11 @@
       if (!Q.reduced) for (let i = 0; i < 120; i++) this.step(1 / 30);
     },
     step(dt) {
-      const G = this.geo(), v = this.w * 0.42;
+      /* pumping is shared among the atoms, so the beam starts at the same power on a phone and on a big screen */
+      const G = this.geo(), v = this.w * 0.42, pump = dt * power * power * PUMP / atoms.length;
       for (const a of atoms) {
         a.f = Math.max(0, a.f - dt * 5);
-        if (!a.on && Math.random() < dt * power * power * 2.6) a.on = true;
+        if (!a.on && Math.random() < pump) a.on = true;
         else if (a.on && Math.random() < dt * 0.17 && photons.length < MAX) {
           /* falls by itself: photon leaves in a random direction */
           a.on = false; a.f = 1;
@@ -43,6 +44,9 @@
       photons.push(...born);
       beam = beam.filter(b => (b.x += v * dt) < this.w + 40);
       out *= Math.exp(-dt * 0.8); this.out = out;
+      /* the caption follows the average, and needs a clear change before it switches */
+      this.avg = avg += (out - avg) * Math.min(1, dt / 2.5);
+      if (stage < 2 && avg > UP[stage]) stage++; else if (stage > 0 && avg < UP[stage - 1] * 0.62) stage--;
       if ((this.told = (this.told || 0) + dt) > 0.8) { this.told = 0; tell(); }
     },
     draw(g, w, h) {
@@ -69,6 +73,7 @@
       if (!small) Q.text(g, 'filled: excited atom.  ring: resting atom', G.x0, G.y0 - 24, p.dim, { size: fs - 2, weight: 500 });
     }
   });
-  const tell = () => Q.say('la-say', power < 0.03 ? 'No power, no light.' : out < 5 ? 'A few atoms glow in all directions. No beam yet.' : out < 16 ? 'Copies are starting to win. A faint beam leaks out.' : 'The photons march in step. This is laser light: one colour, one direction.');
+  const UP = [4.5, 16];
+  const tell = () => Q.say('la-say', power < 0.03 ? 'No power, no light.' : stage === 0 ? 'A few atoms glow in all directions. No beam yet.' : stage === 1 ? 'Copies are starting to win. A faint beam leaks out.' : 'The photons march in step. This is laser light: one colour, one direction.');
   Q.range('la-p', (v, f) => { power = v / 100; Q.$('la-p-o').textContent = v + '%'; f || sim.kick(6); });
 }

@@ -70,7 +70,7 @@
   });
   const cells = EL.map(([s, name], i) => {
     const b = document.createElement('button'), [r, c] = place(i + 1);
-    b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', name); b.style.gridArea = `${r}/${c}`;
+    b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', `${s}, ${name}`); b.title = name; b.style.gridArea = `${r}/${c}`;
     b.addEventListener('click', () => { const r = Q.$('pa-z'); r.value = i + 1; r.dispatchEvent(new Event('input', { bubbles: true })); });
     Q.$('pt').append(b); return b;
   });

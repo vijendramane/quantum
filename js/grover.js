@@ -6,7 +6,7 @@
     step(dt) {
       if (t < 1) { t = Math.min(1, t + dt * 1.75); show = from.map((v, i) => Q.lerp(v, goal[0][i], Q.smooth(t))); }
       else if (goal.length > 1) { from = goal.shift(); t = 0; }
-      else if (busy) { busy = false; amp = goal[0]; show = amp; ready(); }
+      else if (busy) { busy = false; amp = goal[0]; show = amp; ready(); if (auto > 0) { auto--; amplify(); } }
     },
     draw(g, w, h) {
       const p = this.pal, small = w < 640, fs = small ? 12.5 : 17, base = h * 0.47, S = h * 0.36, gap = small ? 3 : 10, W = small ? w : w - 78, bw = (W - gap * (N - 1)) / N;
@@ -38,17 +38,19 @@
     Q.say('gr-say', rounds === 0 ? 'Every box is equally likely: 6.3% each. The star marks the prize for you. The computer never gets to see it.'
       : rounds < 3 ? `The chance of finding the prize is now ${c.toFixed(0)}%.` : rounds === 3 ? `Now ${c.toFixed(0)}%. This is the moment to look.` : c > 90 ? `Back up to ${c.toFixed(0)}%. The waves swing up and down.` : `Overshot. Down to ${c.toFixed(0)}%. One step too many makes it worse.`);
   };
+  let auto = 0;                              /* steps still to come from "Amplify three times" */
   const amplify = () => {
     if (busy) finish();
     if (looked >= 0) hide(prize);
     const a = Phys.groverFlip(amp, prize), b = Phys.groverReflect(a);
-    from = amp; goal = [a, b]; t = 0; busy = true; rounds++; sim.kick(2);
+    from = amp; goal = [a, b]; t = 0; busy = true; rounds++; sim.kick(2 + auto * 2);
   };
   const finish = () => { amp = goal[goal.length - 1]; goal = [amp]; busy = false; };
   const hide = at => { prize = at ?? (Math.random() * N | 0); amp = Phys.groverStart(N); show = amp; goal = [amp]; rounds = 0; looked = -1; busy = false; t = 1; ready(); sim.kick(0.3); };
-  Q.click('gr-amp', amplify);
-  Q.click('gr-reset', () => hide());
+  Q.click('gr-amp', () => { auto = 0; amplify(); });
+  Q.click('gr-reset', () => { auto = 0; hide(); });
   Q.click('gr-look', () => {
+    auto = 0;
     if (looked >= 0) hide(prize);
     if (busy) finish();
     const was = chance(); let r = Math.random(), i = 0;
@@ -56,6 +58,6 @@
     looked = i; amp = amp.map((_, k) => +(k === i)); show = amp; sim.kick(0.3);
     Q.say('gr-say', i === prize ? `Found it, in box ${i + 1}. The chance was ${was.toFixed(0)}%. Looking ends the wave, so hide the prize again to have another go.` : `Box ${i + 1} is empty. The chance of finding the prize was only ${was.toFixed(0)}%. Amplify first, then look.`);
   });
-  Q.actions['gr-three'] = () => { let k = 0; const go = () => { if (k++ < 3) { amplify(); setTimeout(go, 1500); } }; go(); };
+  Q.actions['gr-three'] = () => { amplify(); auto = 2; sim.kick(6); };
   hide(10);
 }

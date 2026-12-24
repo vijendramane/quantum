@@ -5,6 +5,8 @@
   "description": "An interactive explainer of quantum physics, lit one wavelength at a time",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:site": "node --test tests/site/*.test.js",
+    "test:all": "npm test && npm run test:site"
   }
 }

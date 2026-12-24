@@ -2,7 +2,7 @@
    pattern the same waves predict on the screen. */
 {
   const LAMBDA = 0.088, SLIT = 0.1, KEEP = 9000;
-  let d = 0.5, watched = false, rate = '60', dots = [], due = 0, bins = new Float32Array(96), cdf = null, pulse = -0.6, flash = [];
+  let d = 0.5, watched = false, rate = '60', dots = [], due = 0, bins = new Float32Array(96), cdf = null, pulse = -0.6, flash = [], seeded = false;
 
   const glc = Q.$('c-slit-gl'), gl = glc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
   const FS = `#version 300 es
@@ -62,7 +62,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0., 1.); }`, 
       const G = this.geo();
       plate.width = Math.round((G.tall ? this.w : this.w - G.scr) * this.dpr); plate.height = Math.round((G.tall ? this.h - G.scr : this.h) * this.dpr);
       rebuild(); redraw();
-      if (!dots.length) { for (let i = 0; i < 260; i++) land(false); tell(true); }
+      if (!seeded) { seeded = true; for (let i = 0; i < 260; i++) land(false); tell(true); }
     },
     step(dt) {
       if (rate === '4') {
@@ -150,7 +150,7 @@ in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0., 1.); }`, 
     told = now;
     const n = dots.length.toLocaleString('en');
     Q.say('sl-say', !dots.length ? 'Screen cleared.' : dots.length < 80 ? `${n} ${n === '1' ? 'dot' : 'dots'} so far. No pattern you would bet on yet.`
-      : watched ? 'Watched: two plain humps that blur into one. No stripes.' : 'Not watched: stripes. Each particle went through both slits as a wave.');
+      : watched ? 'Watched: two plain humps that blur into one. No stripes.' : 'Not watched: stripes. Each particle went through both slits as a wave.', !force && dots.length < 80);
   };
   const clear = () => { dots = []; bins.fill(0); flash = []; due = 0; pg.clearRect(0, 0, plate.width, plate.height); tell(true); sim.kick(6); };
   Q.check('sl-watch', (v, first) => { watched = v; if (!first) { rebuild(); clear(); } });

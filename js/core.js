@@ -7,7 +7,32 @@ const Q = window.Q = {};
   Q.smooth = t => { t = Q.clamp(t); return t * t * (3 - 2 * t); };
   Q.gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   Q.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  Q.paused = Q.reduced;
+  document.documentElement.classList.add('js');
+  /* shown inside another page, where saving files and sharing the address don't work */
+  Q.framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+  /* ---- what this device remembers ----
+     Kept in the reader's own browser and nowhere else. Reading is defensive,
+     because storage can be blocked, full, or edited by hand. */
+  const KEY = 'quantum.v1', KINDS = { done: 'object', quiz: 'number', name: 'string', last: 'string', size: 'number', motion: 'boolean', maths: 'boolean', keys: 'boolean' };
+  const read = () => {
+    const out = { done: {}, quiz: 0, name: '', last: '', size: 0, maths: false, keys: true };
+    try {
+      const got = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (const [k, kind] of Object.entries(KINDS)) if (typeof got[k] === kind && got[k] !== null) out[k] = got[k];
+    } catch (e) { /* start fresh */ }
+    return out;
+  };
+  Q.saved = read();
+  Q.save = patch => {
+    Object.assign(Q.saved, patch);
+    try { localStorage.setItem(KEY, JSON.stringify(Q.saved)); } catch (e) { /* lasts until the page closes */ }
+    dispatchEvent(new Event('saved'));
+  };
+  /* another tab of the same site changed something */
+  addEventListener('storage', e => { if (e.key === KEY || e.key === null) { Q.saved = read(); dispatchEvent(new Event('saved')); } });
+
+  Q.paused = Q.saved.motion === undefined ? Q.reduced : !Q.saved.motion;
 
   /* ---- colour ---- */
   const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
@@ -117,6 +142,14 @@ const Q = window.Q = {};
   };
   Q.start = () => requestAnimationFrame(loop);
 
+  /* ---- small DOM builder ---- */
+  Q.el = (tag, props, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) k in e ? e[k] = v : e.setAttribute(k, v);
+    e.append(...kids);
+    return e;
+  };
+
   /* ---- forms ---- */
   const fill = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
   Q.range = (id, fn) => {
@@ -133,7 +166,13 @@ const Q = window.Q = {};
   Q.click = (id, fn) => Q.$(id).addEventListener('click', fn);
 
   /* Text for the live region under a figure: only touch the page when it changes. */
-  Q.say = (id, text) => { const el = Q.$(id); if (el.textContent !== text) el.textContent = text; };
+  /* quiet: the figure moved by itself, so a screen reader shouldn't be interrupted. */
+  Q.say = (id, text, quiet) => {
+    const el = Q.$(id);
+    if (el.textContent === text) return;
+    el.setAttribute('aria-live', quiet ? 'off' : 'polite');
+    el.textContent = text;
+  };
 
   /* Named actions that "Try this" buttons may call as !name. */
   Q.actions = {};

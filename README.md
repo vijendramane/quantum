@@ -32,6 +32,16 @@ There is nothing to build or install. It is plain HTML, CSS and JavaScript, so a
 | 370 nm | Computing with maybes | Grover's search over 16 boxes |
 | white | What nobody knows | Four interpretations, a quiz, a timeline and a glossary |
 
+Around the chapters:
+
+- **Quick check:** one question at the end of each chapter. A right answer lights that chapter's line.
+- **My progress:** lit lines, quiz score, a card to save as a picture, and a short code that moves progress to another device. It is all kept in the reader's browser. There are no accounts and nothing is sent anywhere.
+- **Search**, **settings** (text size, motion, maths, shortcuts), **Listen** (reads a chapter aloud where the browser has a voice), sharing, and a link to carry on from the last chapter.
+- **Footer** with the owner, all sections, and the About, Contact, Privacy, Terms, Accessibility and Credits pages. Each has its own address, such as `#privacy`.
+- Works offline after the first visit, can be installed as an app, and prints as plain text.
+
+Keyboard: `/` search, `n` and `p` next and previous chapter, `m` motion, `?` the list.
+
 ## How it is put together
 
 - `index.html` holds all the text, so the page can be read without JavaScript.
@@ -39,9 +49,19 @@ There is nothing to build or install. It is plain HTML, CSS and JavaScript, so a
 - `js/physics.js` is the maths with no drawing in it: hydrogen wavefunctions, slit interference, a Crank–Nicolson solver for Schrödinger's equation, Bell correlations and Grover's search.
 - `js/core.js` runs the animation loop. A simulation only runs while it is on screen.
 - `js/cloud.js` draws the electron clouds with WebGL 2. Without WebGL 2 they become dots.
+- `js/checks.js` holds the chapter questions, `js/study.js` runs them and the progress panel, and `js/site.js` does search, settings, shortcuts, pages, sharing and reading aloud.
 - The other files in `js/` are one per chapter. `js/main.js` is the navigation.
+- `sw.js` keeps a copy for offline use. If you add or rename a file, add it to the list there; a test checks this.
 
-`npm test` checks the physics against known results, such as hydrogen's spectral lines and the textbook tunnelling formula. It needs Node 18 or later and has no dependencies.
+## Tests
+
+- `npm test` checks the physics against known results, such as hydrogen's spectral lines and the textbook tunnelling formula, and that no file is missing. It needs Node 18 or later and nothing else.
+- `npm run test:site` opens the site in Chromium and checks that every simulation does what the text beside it says, that every feature works, and that the page holds up on small screens, without motion, WebGL, JavaScript or a network. It needs [Playwright](https://playwright.dev) and skips itself without it.
+
+## Before going public
+
+- Read the Privacy and Terms text at the end of `index.html`. It is a plain-language draft, not legal advice.
+- Link previews need a full address: change `share.jpg` in the `og:image` line of `index.html` to `https://your-address/share.jpg`.
 
 Motion stays off for readers whose device asks for reduced motion, and the button in the top bar pauses it for everyone else.
 

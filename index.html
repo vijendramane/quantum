@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Quantum physics, live</title>
-<meta name="claude:search" content="An interactive explainer of quantum physics for everyone. Readers scroll through eleven chapters, each lit by one real wavelength of light from infrared to ultraviolet, and run live simulations: photoelectric effect, hydrogen spectrum, double slit, orbitals, Schrödinger's cat, Bloch sphere, uncertainty, tunnelling, Pauli exclusion, lasers, entanglement and Grover search. Ends in white with a timeline, a true-or-false quiz and a glossary.">
+<meta name="claude:search" content="An interactive explainer of quantum physics for everyone. Readers scroll through eleven chapters, each lit by one real wavelength of light from infrared to ultraviolet, run live simulations, answer a quick check in each and keep their progress on their own device: photoelectric effect, hydrogen spectrum, double slit, orbitals, Schrödinger's cat, Bloch sphere, uncertainty, tunnelling, Pauli exclusion, lasers, entanglement and Grover search. Ends in white with a timeline, a true-or-false quiz and a glossary.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Quantum physics in plain words, with every idea running live: light, atoms, the double slit, superposition, tunnelling, entanglement and quantum computers.">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum physics, live">
+<meta property="og:description" content="Quantum physics in plain words, with every idea running live on the page.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vijendra Mane">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,13 +27,69 @@
     <div class="strip-in" id="strip"></div>
     <output class="strip-nm" id="strip-nm" aria-hidden="true">780 nm</output>
   </nav>
+  <button class="bar-b wide" data-open="search" type="button">Search</button>
+  <button class="bar-b wide" data-open="progress" type="button" id="bar-progress">My progress</button>
   <button class="bar-b" id="motion" type="button" aria-pressed="false">Pause motion</button>
-  <button class="bar-b" id="open-index" type="button">Chapters</button>
+  <button class="bar-b" id="open-index" type="button">Menu</button>
 </header>
 
-<dialog class="index" id="index" aria-label="Chapters">
-  <button class="bar-b" id="close-index" type="button">Close</button>
+<dialog class="index" id="index" aria-label="Menu">
+  <div class="index-top">
+    <button class="bar-b" data-open="search" type="button">Search</button>
+    <button class="bar-b" data-open="progress" type="button">My progress</button>
+    <button class="bar-b" data-open="settings" type="button">Settings</button>
+    <button class="bar-b" id="close-index" type="button">Close</button>
+  </div>
   <ol id="index-list"></ol>
+</dialog>
+
+<dialog class="sheet" id="search" aria-labelledby="search-h">
+  <header><h2 id="search-h">Search</h2><button class="bar-b" data-close type="button">Close</button></header>
+  <label for="search-q">Find a chapter, a word, a year or an experiment</label>
+  <input type="search" id="search-q" autocomplete="off" spellcheck="false" enterkeyhint="go">
+  <p class="count" id="search-n" aria-live="polite"></p>
+  <ul class="found" id="search-list"></ul>
+</dialog>
+
+<dialog class="sheet" id="progress" aria-labelledby="progress-h">
+  <header><h2 id="progress-h">My progress</h2><button class="bar-b" data-close type="button">Close</button></header>
+  <p>Answer the quick check at the end of a chapter to light up its line. This is saved on this device only. There is no sign-up and no password.</p>
+  <div class="mine" id="mine" role="img"></div>
+  <p class="count" id="mine-n"></p>
+  <ul class="mine-list" id="mine-list"></ul>
+  <h3>Your card</h3>
+  <label for="my-name">Name to put on it (you can leave this empty)</label>
+  <input type="text" id="my-name" maxlength="40" autocomplete="name">
+  <canvas id="card" width="1200" height="630" role="img" aria-label="Your card, showing your name and the chapters you have finished"></canvas>
+  <div class="row"><button class="btn solid" id="card-save" type="button">Save the card as a picture</button></div>
+  <div id="card-out" aria-live="polite"></div>
+  <h3>Move to another device</h3>
+  <p>This code holds your chapters and quiz score. Open this site on the other device and type or paste it there.</p>
+  <div class="join"><output class="code" id="code-mine"></output><button class="btn" id="code-copy" type="button">Copy my code</button></div>
+  <label for="code-in">Paste a code from another device</label>
+  <div class="join"><input type="text" id="code-in" autocomplete="off" spellcheck="false"><button class="btn" id="code-add" type="button">Add it</button></div>
+  <p class="count" id="code-say" aria-live="polite"></p>
+  <h3>Start again</h3>
+  <div class="row"><button class="btn" id="wipe" type="button">Delete my progress</button></div>
+  <p class="count" id="wipe-say" aria-live="polite"></p>
+</dialog>
+
+<dialog class="sheet" id="settings" aria-labelledby="settings-h">
+  <header><h2 id="settings-h">Settings</h2><button class="bar-b" data-close type="button">Close</button></header>
+  <fieldset class="seg"><legend>Text size</legend>
+    <label><input type="radio" name="set-size" value="0" checked><span>Normal</span></label>
+    <label><input type="radio" name="set-size" value="1"><span>Large</span></label>
+    <label><input type="radio" name="set-size" value="2"><span>Extra large</span></label>
+  </fieldset>
+  <label class="sw"><input type="checkbox" id="set-motion"><span>Moving pictures</span></label>
+  <label class="sw"><input type="checkbox" id="set-maths"><span>Show the maths in every chapter</span></label>
+  <label class="sw"><input type="checkbox" id="set-keys"><span>Single-key shortcuts</span></label>
+  <p>Your choices are remembered on this device.</p>
+</dialog>
+
+<dialog class="sheet" id="info" aria-label="About this site">
+  <header><button class="bar-b" data-close type="button">Close</button></header>
+  <div id="info-body"></div>
 </dialog>
 
 <main id="top">
@@ -35,7 +99,7 @@
   <canvas id="c-hero" class="cloud" role="img" aria-label="A glowing, slowly shifting three-dimensional cloud: the probability cloud of one electron in a hydrogen atom"></canvas>
   <div class="hero-text">
     <p class="lede">Everything you have ever touched runs on rules that sound impossible. Here they are, one at a time, each one running live so you can poke at it.</p>
-    <a class="btn" href="#quanta">Start with the first idea</a>
+    <div class="row"><a class="btn" href="#quanta">Start with the first idea</a><a class="btn" id="resume" href="#quanta" hidden></a></div>
   </div>
   <div class="hero-try">
     <p>This cloud is a single electron in a hydrogen atom, drawn from the real equation. It is not circling the centre. It has no exact place at all, until something measures it.</p>
@@ -45,6 +109,7 @@
     </div>
     <p class="say" id="hero-say" aria-live="polite">Not measured yet.</p>
   </div>
+  <noscript><p class="nojs">Turn on JavaScript to see the simulations. All of the text is here without it.</p></noscript>
   <h1 class="wave" aria-label="Quantum">Quantum</h1>
 </section>
 
@@ -475,7 +540,7 @@
   <figure class="fig">
     <canvas id="c-laser" class="stage wide" role="img" aria-label="Inside a laser: atoms between two mirrors. Photons passing excited atoms set off identical copies, and a beam builds up."></canvas>
     <div class="ctl">
-      <label for="la-p" class="rg wide"><span>Power pumped in</span><output id="la-p-o" for="la-p">30%</output><input type="range" id="la-p" min="0" max="100" value="30"></label>
+      <label for="la-p" class="rg wide"><span>Power pumped in</span><output id="la-p-o" for="la-p">60%</output><input type="range" id="la-p" min="0" max="100" value="60"></label>
       <p class="say" id="la-say" aria-live="polite"></p>
     </div>
     <figcaption>Inside a laser. A photon passing an excited atom sets off a second, identical photon. Two mirrors send them back and forth to make more. One mirror leaks a little, and that leak is the beam.</figcaption>
@@ -641,25 +706,111 @@
 </main>
 
 <footer class="foot">
-  <div>
-    <h2>Keep going</h2>
+  <div class="foot-grid">
+    <div class="foot-mark">
+      <a class="mark" href="#top">Quantum</a>
+      <p>Quantum physics in plain words, with every idea running live on the page.</p>
+      <div class="row">
+        <button class="btn needs-js" id="share" type="button">Share this site</button>
+        <a class="btn" href="#top">Back to top</a>
+      </div>
+    </div>
+    <nav class="two" aria-labelledby="f-ch"><h2 id="f-ch">Chapters</h2><ul>
+      <li><a href="#quanta">Energy comes in lumps</a></li>
+      <li><a href="#atoms">Atoms climb ladders</a></li>
+      <li><a href="#slits">One particle, two openings</a></li>
+      <li><a href="#wave">A wave of maybes</a></li>
+      <li><a href="#superposition">Both at once</a></li>
+      <li><a href="#uncertainty">Sharpen one, blur another</a></li>
+      <li><a href="#tunnelling">Through the wall</a></li>
+      <li><a href="#exclusion">No two share a seat</a></li>
+      <li><a href="#everyday">Before breakfast</a></li>
+      <li><a href="#entanglement">Far apart, in step</a></li>
+      <li><a href="#computing">Computing with maybes</a></li>
+    </ul></nav>
+    <nav aria-labelledby="f-ex"><h2 id="f-ex">Explore</h2><ul>
+      <li><a href="#unknown">What nobody knows</a></li>
+      <li><a href="#quiz">True or false</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#words">Glossary</a></li>
+    </ul></nav>
+    <nav class="needs-js" aria-labelledby="f-yo"><h2 id="f-yo">Yours</h2><ul>
+      <li><button type="button" data-open="progress">My progress</button></li>
+      <li><button type="button" data-open="search">Search</button></li>
+      <li><button type="button" data-open="settings">Settings</button></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+    </ul></nav>
+    <nav aria-labelledby="f-ke"><h2 id="f-ke">Keep going</h2><ul>
+      <li><a href="https://www.feynmanlectures.caltech.edu/III_toc.html">Feynman Lectures, volume III</a></li>
+      <li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=quantum-phenomena">PhET simulations</a></li>
+      <li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/">MIT Quantum Physics I</a></li>
+      <li><a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">The 2022 Nobel Prize</a></li>
+    </ul></nav>
+  </div>
+  <div id="foot-lines"></div>
+  <div class="foot-end">
+    <p>© <span id="year">2026</span> <a href="https://github.com/vijendramane">Vijendra Mane</a>. All rights reserved.</p>
     <ul>
-      <li><a href="https://www.feynmanlectures.caltech.edu/III_toc.html">The Feynman Lectures, volume III</a>, free to read. Still the best start with real maths.</li>
-      <li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=quantum-phenomena">PhET simulations</a> from the University of Colorado, for more to play with.</li>
-      <li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/">MIT's Quantum Physics I</a>, a full first course on video.</li>
-      <li><a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">The 2022 Nobel Prize explained</a>, on how entanglement was tested.</li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#terms">Terms</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#credits">Credits</a></li>
     </ul>
   </div>
-  <div>
-    <h2>What is real in the animations</h2>
-    <p>The electron clouds, the double-slit pattern, the tunnelling wave, the entangled results and the search are calculated from the actual equations. The metal, the laser and the ladder spacing are simplified so you can see what is going on. The cat is fine.</p>
-  </div>
 </footer>
+
+<!-- The site's small print. With JavaScript each article opens in a panel; without it they sit here. -->
+<section class="pages" id="pages">
+  <article id="about"><h2>About this site</h2>
+    <p>Quantum explains quantum physics to people who have never studied it. Every chapter has one idea, a simulation you can play with, and the maths for anyone who wants it.</p>
+    <p>It is made and owned by Vijendra Mane.</p>
+    <h3>What is real in the animations</h3>
+    <p>The electron clouds, the double-slit pattern, the tunnelling wave, the entangled results and the search are calculated from the actual equations. The metal, the laser and the ladder spacing are simplified so you can see what is going on. The cat is fine.</p>
+  </article>
+  <article id="contact"><h2>Contact</h2>
+    <p>Found a mistake, or have an idea for the site? You can find the owner, Vijendra Mane, on GitHub at <a href="https://github.com/vijendramane">github.com/vijendramane</a>.</p>
+  </article>
+  <article id="privacy"><h2>Privacy</h2>
+    <p>This site collects nothing about you. It has no sign-up, no cookies, no adverts and no visitor tracking.</p>
+    <h3>What is kept on your device</h3>
+    <p>Your progress, your quiz score, your settings, the last chapter you read and the name on your card are stored by your own browser. They are never sent to us. To remove them, open My progress and choose Delete my progress, or clear this site's data in your browser.</p>
+    <h3>What others may see</h3>
+    <p>The company that hosts these pages may record visits, including your IP address, as nearly all web hosts do. If you use Listen, some browsers send the text being read to their own voice service. Sites we link to have their own rules.</p>
+  </article>
+  <article id="terms"><h2>Terms of use</h2>
+    <p>You are welcome to use this site for free, to learn or to teach.</p>
+    <p>The text, design and code belong to Vijendra Mane. Please ask before copying them into something of your own. The fonts have their own open licences, listed under Credits.</p>
+    <p>The site is made with care but comes with no guarantee. It simplifies some things on purpose, so don't rely on it for exams, engineering or safety. The card in My progress is a keepsake, not a qualification.</p>
+  </article>
+  <article id="accessibility"><h2>Accessibility</h2>
+    <p>The site is meant to work for everyone. Every control can be reached with a keyboard, text and background are chosen to meet the AA contrast level, and the text can be made larger in Settings.</p>
+    <p>If your device asks for reduced motion, the animations stay still until you use them. The button in the top bar stops them at any time.</p>
+    <p>The simulations are pictures. Each has a short description, and a line of text under it says what just happened. They have not yet been tested by people who use screen readers every day. If something gets in your way, please say so through the contact page.</p>
+  </article>
+  <article id="credits"><h2>Credits</h2>
+    <p>The lettering is Anybody by Tyler Finck, Atkinson Hyperlegible Next by the Braille Institute, and STIX Two Text by the STIX Fonts Project. All are free under the SIL Open Font License.</p>
+    <p>The spectral lines are measured values from standard tables. No outside code libraries are used.</p>
+  </article>
+  <article id="shortcuts" class="needs-js"><h2>Keyboard shortcuts</h2>
+    <dl class="keys">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>n</kbd></dt><dd>Next chapter</dd></div>
+      <div><dt><kbd>p</kbd></dt><dd>Previous chapter</dd></div>
+      <div><dt><kbd>m</kbd></dt><dd>Pause or play motion</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close a panel</dd></div>
+    </dl>
+    <p>Ctrl K, or Command K on a Mac, also opens search. You can switch the single keys off in Settings.</p>
+  </article>
+</section>
 
 <div class="pop" id="pop" popover></div>
 
 <script src="js/physics.js"></script>
 <script src="js/core.js"></script>
+<script src="js/checks.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/zoom.js"></script>
@@ -676,5 +827,7 @@
 <script src="js/grover.js"></script>
 <script src="js/finale.js"></script>
 <script src="js/main.js"></script>
+<script src="js/study.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

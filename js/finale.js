@@ -60,9 +60,11 @@
   const ask = focus => {
     box.replaceChildren();
     if (at >= QUIZ.length) {
-      const n = marks.filter(Boolean).length, a = el('div', 'a');
+      const n = marks.filter(Boolean).length, a = el('div', 'a'), best = Q.saved.quiz;
+      if (n > best) Q.save({ quiz: n });
       box.append(el('p', 'q', `${n} out of ${QUIZ.length}.`));
       a.append(el('p', '', n === 7 ? 'Every one. You could explain this to someone else now, which is the best way to keep it.' : n > 4 ? 'You have a better grip on this than most headlines do.' : 'Quantum physics fools nearly everyone the first time. The chapters are still there.'));
+      if (best && best !== n) a.append(el('p', '', n > best ? `That beats your ${best} from before.` : `Your best is still ${best}.`));
       a.append(button('Try again', true, () => { at = 0; marks = []; ask(true); })); box.append(a, dots()); if (focus) a.querySelector('button').focus({ preventScroll: true });
       return;
     }
