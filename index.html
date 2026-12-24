@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quantum physics, live</title>
+<meta name="claude:search" content="An interactive explainer of quantum physics for everyone. Readers scroll through eleven chapters, each lit by one real wavelength of light from infrared to ultraviolet, and run live simulations: photoelectric effect, hydrogen spectrum, double slit, orbitals, Schrödinger's cat, Bloch sphere, uncertainty, tunnelling, Pauli exclusion, lasers, entanglement and Grover search. Ends in white with a timeline, a true-or-false quiz and a glossary.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quantum physics in plain words, with every idea running live: light, atoms, the double slit, superposition, tunnelling, entanglement and quantum computers.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#quanta">Skip to the first chapter</a>
+
+<header class="bar">
+  <a class="mark" href="#top">Quantum</a>
+  <nav class="strip" aria-label="Chapters by wavelength">
+    <div class="strip-in" id="strip"></div>
+    <output class="strip-nm" id="strip-nm" aria-hidden="true">780 nm</output>
+  </nav>
+  <button class="bar-b" id="motion" type="button" aria-pressed="false">Pause motion</button>
+  <button class="bar-b" id="open-index" type="button">Chapters</button>
+</header>
+
+<dialog class="index" id="index" aria-label="Chapters">
+  <button class="bar-b" id="close-index" type="button">Close</button>
+  <ol id="index-list"></ol>
+</dialog>
+
+<main id="top">
+
+<!-- ============ 780 nm ============ -->
+<section class="hero" data-nm="780" id="hero" data-name="The start">
+  <canvas id="c-hero" class="cloud" role="img" aria-label="A glowing, slowly shifting three-dimensional cloud: the probability cloud of one electron in a hydrogen atom"></canvas>
+  <div class="hero-text">
+    <p class="lede">Everything you have ever touched runs on rules that sound impossible. Here they are, one at a time, each one running live so you can poke at it.</p>
+    <a class="btn" href="#quanta">Start with the first idea</a>
+  </div>
+  <div class="hero-try">
+    <p>This cloud is a single electron in a hydrogen atom, drawn from the real equation. It is not circling the centre. It has no exact place at all, until something measures it.</p>
+    <div class="row">
+      <button class="btn solid" id="hero-one" type="button">Measure the electron</button>
+      <button class="btn" id="hero-many" type="button">Measure 500 times</button>
+    </div>
+    <p class="say" id="hero-say" aria-live="polite">Not measured yet.</p>
+  </div>
+  <h1 class="wave" aria-label="Quantum">Quantum</h1>
+</section>
+
+<section class="zoom" id="scale" data-nm="740" data-minor="How small is small">
+  <div class="zoom-pin">
+    <canvas id="c-zoom" aria-hidden="true"></canvas>
+    <div class="zoom-text">
+      <h2>First, how small is small?</h2>
+      <p class="zoom-size" id="zoom-size">1 mm</p>
+      <p class="zoom-what" id="zoom-what">A grain of sand. You could pick it up.</p>
+    </div>
+  </div>
+  <ol class="zoom-list" id="zoom-list">
+    <li><b>1 mm</b> A grain of sand. You could pick it up.</li>
+    <li><b>80 µm</b> The width of a human hair. About the smallest thing you can see unaided.</li>
+    <li><b>8 µm</b> A red blood cell. You need a microscope from here down.</li>
+    <li><b>100 nm</b> A virus. Smaller than a wave of visible light.</li>
+    <li><b>2 nm</b> The width of a DNA strand. At this size an electron's wave is bigger than the thing it is moving through, and everyday intuition stops working.</li>
+    <li><b>0.1 nm</b> One atom. If it were a football stadium, its centre would be a peppercorn on the halfway line. The rest is electron cloud.</li>
+    <li><b>0.0000017 nm</b> A proton, the centre of a hydrogen atom. Almost all of your weight is made of these and their cousins, neutrons.</li>
+  </ol>
+</section>
+
+<!-- ============ 700 nm ============ -->
+<section class="ch" id="quanta" data-nm="700" data-name="Energy comes in lumps">
+  <header class="head">
+    <h2>Energy comes in lumps</h2>
+    <p class="idea">A dimmer switch feels smooth. Zoom in far enough and light arrives in separate packets, called <button class="t" data-t="photon">photons</button>. You can have one or two. You can never have one and a half.</p>
+    <p class="lit">Lit at 700 nm, the red edge of what eyes can see.</p>
+  </header>
+
+  <figure class="fig split">
+    <canvas id="c-photo" class="stage" role="img" aria-label="Light shining on a slab of metal. When each photon carries enough energy, electrons fly out."></canvas>
+    <div class="side">
+      <div class="bars" id="ph-bars">
+        <div><span>One photon carries</span><b id="ph-e">2.07 eV</b><i id="ph-ebar"></i></div>
+        <div><span id="ph-wl">Sodium holds on with</span><b id="ph-w">2.30 eV</b><i id="ph-wbar"></i></div>
+      </div>
+      <p class="say" id="ph-say" aria-live="polite"></p>
+      <label for="ph-nm" class="rg"><span>Colour of the light</span><output for="ph-nm" id="ph-nm-o">480 nm</output>
+        <input type="range" id="ph-nm" min="250" max="750" value="480" step="5"></label>
+      <label for="ph-lum" class="rg"><span>Brightness</span><output for="ph-lum" id="ph-lum-o">60%</output>
+        <input type="range" id="ph-lum" min="5" max="100" value="60" step="5"></label>
+      <fieldset class="seg"><legend>Metal</legend>
+        <label><input type="radio" name="ph-metal" value="sodium" checked><span>Sodium</span></label>
+        <label><input type="radio" name="ph-metal" value="calcium"><span>Calcium</span></label>
+        <label><input type="radio" name="ph-metal" value="zinc"><span>Zinc</span></label>
+      </fieldset>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>Shine light on metal and electrons can jump out. In 1905 this was a mystery: bright red light knocked out nothing, while faint blue light worked at once.</p>
+      <p>Einstein's answer was that light is made of packets, and <strong>the colour sets how much energy each packet carries</strong>. Blue packets are big. Red ones are small. Brightness only changes how many arrive.</p>
+      <p>Each electron is hit by one packet at a time. If that packet is too small, the electron stays put, and no number of small packets will add up. This is where the word <em>quantum</em> comes from: Latin for “how much”.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="ph-metal=sodium;ph-nm=680;ph-lum=100">Red light, full brightness</button> Nothing leaves the metal. A flood of small packets is still small packets.</li>
+        <li><button type="button" data-set="ph-metal=sodium;ph-nm=440;ph-lum=5">Blue light, barely on</button> Electrons leave straight away, just not many of them.</li>
+        <li><button type="button" data-set="ph-metal=zinc;ph-nm=260;ph-lum=60">Ultraviolet on zinc</button> A tougher metal needs bigger packets. This is also why ultraviolet burns skin and red light never does.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">E = hc / λ</p>
+      <p>The energy <i class="m">E</i> of one photon is Planck's constant <i class="m">h</i> times the speed of light <i class="m">c</i>, divided by the wavelength <i class="m">λ</i>. In handy units, that is 1240 divided by the wavelength in nanometres, giving an answer in <button class="t" data-t="electronvolt">electronvolts</button>.</p>
+      <p class="eq">K = E − W</p>
+      <p>The electron leaves with whatever is left over after paying <i class="m">W</i>, the metal's exit fee.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 656 nm ============ -->
+<section class="ch" id="atoms" data-nm="656" data-name="Atoms climb ladders">
+  <header class="head">
+    <h2>Atoms climb ladders, never ramps</h2>
+    <p class="idea">An electron in an atom can sit on certain <button class="t" data-t="energylevel">energy levels</button> and nowhere in between. When it drops, the lost energy leaves as one photon of one exact colour.</p>
+    <p class="lit">Lit at 656 nm, the red line of hydrogen.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-atom" class="stage tall" role="img" aria-label="The energy levels of hydrogen drawn as a ladder. Each time the electron drops, it sends a photon to a spectrum below and leaves a coloured line."></canvas>
+    <div class="ctl">
+      <div class="btns" role="group" aria-label="Send the electron to a level">
+        <span class="lab">Send the electron to level</span>
+        <button type="button" data-level="1">1</button><button type="button" data-level="2">2</button><button type="button" data-level="3">3</button><button type="button" data-level="4">4</button><button type="button" data-level="5">5</button><button type="button" data-level="6">6</button>
+      </div>
+      <button class="btn solid" type="button" id="at-zap">Zap it and let it fall</button>
+      <fieldset class="seg"><legend>Compare with</legend>
+        <label><input type="radio" name="at-el" value="H" checked><span>Hydrogen</span></label>
+        <label><input type="radio" name="at-el" value="He"><span>Helium</span></label>
+        <label><input type="radio" name="at-el" value="Ne"><span>Neon</span></label>
+        <label><input type="radio" name="at-el" value="Na"><span>Sodium</span></label>
+        <label><input type="radio" name="at-el" value="Hg"><span>Mercury</span></label>
+      </fieldset>
+      <p class="say" id="at-say" aria-live="polite">Pick a level, or zap the atom.</p>
+    </div>
+  </figure>
+
+  <div class="body flip">
+    <div class="prose">
+      <p>Think of a ladder. You can stand on the second rung or the third, never at two and a half. Electrons in atoms live by the same rule.</p>
+      <p>Every kind of atom has its own ladder, so every element gives off its own set of colours, like a barcode. Neon signs glow red-orange and old street lamps glow yellow for exactly this reason.</p>
+      <p>It works from any distance. Astronomers read the barcodes in starlight to learn what stars are made of. Helium was spotted in sunlight in 1868, almost thirty years before anyone found it on Earth. It is named after <em>helios</em>, the Sun.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="!lvl3;!lvl2">Drop from level 3 to 2</button> That is the red of this whole chapter, at 656 nm.</li>
+        <li><button type="button" data-set="!lvl2;!lvl1">Drop from level 2 to 1</button> A much bigger fall. The photon is ultraviolet, too energetic to see.</li>
+        <li><button type="button" data-set="at-el=Ne">Line hydrogen up against neon</button> Two elements, two barcodes, no confusion.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">E<sub>n</sub> = −13.6 eV / n²</p>
+      <p>Hydrogen's levels, where <i class="m">n</i> is the rung: 1, 2, 3 and so on. The minus sign means the electron is bound. At zero it would be free.</p>
+      <p>From rung 3 to rung 2 the electron loses 13.6 × (1/4 − 1/9) = 1.89 eV, and a 1.89 eV photon has a wavelength of 656 nm.</p>
+      <p>The drawing squeezes the gaps so that the upper rungs don't overlap. The photon colours use the true energies.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 633 nm ============ -->
+<section class="ch" id="slits" data-nm="633" data-name="One particle, two openings">
+  <header class="head">
+    <h2>One particle, two openings</h2>
+    <p class="idea">Fire tiny particles at a wall with two slits, one at a time. Each lands as a single dot. Yet the dots build up stripes that only a wave passing through <em>both</em> slits could make.</p>
+    <p class="lit">Lit at 633 nm, the helium–neon laser used for this in classrooms.</p>
+  </header>
+
+  <figure class="fig bleed">
+    <div class="stack" id="sl-stack">
+      <canvas id="c-slit-gl" aria-hidden="true"></canvas>
+      <canvas id="c-slit" role="img" aria-label="Seen from above, ripples spread from two slits and overlap. On the screen, dots land one by one and gather into bright and dark stripes."></canvas>
+    </div>
+    <div class="ctl">
+      <label class="sw"><input type="checkbox" id="sl-watch"><span>Watch which slit it uses</span></label>
+      <fieldset class="seg"><legend>Speed</legend>
+        <label><input type="radio" name="sl-rate" value="4"><span>One by one</span></label>
+        <label><input type="radio" name="sl-rate" value="60" checked><span>Steady</span></label>
+        <label><input type="radio" name="sl-rate" value="700"><span>Flood</span></label>
+      </fieldset>
+      <label for="sl-d" class="rg"><span>Gap between the slits</span><output id="sl-d-o" for="sl-d">medium</output><input type="range" id="sl-d" min="0.25" max="0.8" step="0.01" value="0.5"></label>
+      <button class="btn" type="button" id="sl-clear">Clear the screen</button>
+      <p class="say" id="sl-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>Where two ripples meet crest to crest, they grow. Where a crest meets a dip, they cancel. That is <button class="t" data-t="interference">interference</button>, and it makes bright and dark stripes.</p>
+      <p>The strange part is that it happens with one particle in flight at a time. There is nothing else around for it to interfere with. Each particle travels as a wave through both slits, then shows up at one spot.</p>
+      <p>Now watch the slits to see which one it takes. The stripes vanish. <strong>Any trace of which way it went, left anywhere, is enough to end the interference.</strong> No person has to be looking.</p>
+      <p>This has been done with light, electrons, whole atoms, and in 2019 with molecules built from about 2,000 atoms.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="sl-watch=0;sl-rate=4;!sl-clear">Start slowly</button> The first dozen dots look random. Give it a minute, or switch to Flood.</li>
+        <li><button type="button" data-set="sl-watch=1;sl-rate=700;!sl-clear">Watch the slits</button> The stripes are replaced by one plain smear.</li>
+        <li><button type="button" data-set="sl-watch=0;sl-rate=700;sl-d=0.78;!sl-clear">Move the slits apart</button> The stripes squeeze closer together.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">P = |ψ<sub>1</sub> + ψ<sub>2</sub>|²</p>
+      <p>The chance <i class="m">P</i> of landing somewhere comes from adding the waves from both slits <em>first</em> and squaring afterwards. The sum can be zero, which gives a dark stripe.</p>
+      <p class="eq">P = |ψ<sub>1</sub>|² + |ψ<sub>2</sub>|²</p>
+      <p>When the path is known, each wave is squared on its own, then added. Two positive numbers never cancel, so the stripes are gone.</p>
+      <p class="eq">λ = h / p</p>
+      <p>De Broglie's rule from 1924: anything with momentum <i class="m">p</i> has a wavelength. Yours, while walking, is around 10<sup>−35</sup> metres, which is why you never notice it.</p>
+    </details>
+  </div>
+</section>
+
+<div class="blend sunrise" aria-hidden="true"></div>
+
+<!-- ============ 589 nm ============ -->
+<section class="ch bright" id="wave" data-nm="589" data-name="A wave of maybes">
+  <header class="head">
+    <h2>A particle is a wave of maybes</h2>
+    <p class="idea">Quantum physics doesn't tell you where a particle is. It gives you a <button class="t" data-t="wavefunction">wavefunction</button>: a wave spread through space. Where the wave is tall, you are likely to find the particle. Where it is flat, you never will.</p>
+    <p class="lit">Lit at 589 nm, the sodium of old street lamps.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-box" class="stage" role="img" aria-label="A particle trapped between two walls, drawn as a standing wave like a guitar string"></canvas>
+    <div class="ctl">
+      <label for="bx-n" class="rg"><span>Energy level</span><output id="bx-n-o" for="bx-n">2</output><input type="range" id="bx-n" min="1" max="7" value="2" step="1"></label>
+      <fieldset class="seg"><legend>Show</legend>
+        <label><input type="radio" name="bx-show" value="wave" checked><span>The wave</span></label>
+        <label><input type="radio" name="bx-show" value="prob"><span>Where it might be</span></label>
+      </fieldset>
+      <label class="sw"><input type="checkbox" id="bx-mix"><span>Mix in the next level</span></label>
+      <p class="say" id="bx-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>Trap a wave and it has to fit. A guitar string is pinned at both ends, so it can wobble in one hump, two humps or three, but never two and a half. A trapped particle is the same.</p>
+      <p><strong>This is where the ladder comes from.</strong> Only certain waves fit, so only certain energies are allowed. More humps means a tighter wave and more energy.</p>
+      <p>Even the lowest level has one hump, never zero. A trapped particle can't sit perfectly still.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="bx-n=3;bx-show=prob;bx-mix=0">Look for the empty places</button> At level 3 there are two spots where the particle is never found.</li>
+        <li><button type="button" data-set="bx-n=1;bx-show=prob;bx-mix=1">Mix two levels</button> Now the cloud sloshes from side to side. Mixtures of energies are what make things move.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">iħ ∂ψ/∂t = Ĥψ</p>
+      <p>Schrödinger's equation from 1926. It says how the wave <i class="m">ψ</i> changes from one moment to the next. <i class="m">Ĥ</i> stands for the total energy.</p>
+      <p class="eq">P(x) = |ψ(x)|²</p>
+      <p>Max Born's rule, also 1926: square the height of the wave to get the chance of finding the particle there.</p>
+    </details>
+  </div>
+
+  <div class="orb">
+    <div class="orb-text">
+      <h3>Wrap that wave around a nucleus</h3>
+      <p>In three dimensions, the waves that fit are called <button class="t" data-t="orbital">orbitals</button>. Every atom you are made of is dressed in these shapes, and how they overlap is all of chemistry. Drag the cloud to turn it.</p>
+      <div class="orb-pick" id="ob-pick" role="group" aria-label="Choose an orbital"></div>
+      <label class="sw"><input type="checkbox" id="ob-cut"><span>Cut it open</span></label>
+      <p class="say" id="ob-say" aria-live="polite"></p>
+    </div>
+    <canvas id="c-orb" class="cloud" role="img" tabindex="0" aria-label="A three-dimensional electron cloud. Drag, or use the arrow keys, to turn it."></canvas>
+  </div>
+</section>
+
+<div class="blend canopy" aria-hidden="true"></div>
+
+<!-- ============ 555 nm ============ -->
+<section class="ch" id="superposition" data-nm="555" data-name="Both at once">
+  <header class="head">
+    <h2>Both at once, until you look</h2>
+    <p class="idea">A quantum thing can be in a blend of states that sound like opposites. This is <button class="t" data-t="superposition">superposition</button>. Measure it and you always get one plain answer, never a blur.</p>
+    <p class="lit">Lit at 555 nm, the green your eyes see best.</p>
+  </header>
+
+  <figure class="fig split cat" id="cat-fig">
+    <div class="cat-box">
+      <svg id="cat" viewBox="0 0 640 420" role="img" aria-labelledby="cat-t"><title id="cat-t">A box with a cat that is both awake and asleep</title></svg>
+    </div>
+    <div class="side">
+      <h3>Schrödinger's cat, the gentle version</h3>
+      <p>A cat sits in a sealed box with a single atom. If the atom decays, a lullaby plays and the cat nods off. After an hour, quantum rules say the atom is in a blend of <em>decayed</em> and <em>not decayed</em>. So what is the cat?</p>
+      <div class="row">
+        <button class="btn solid" type="button" id="cat-open">Open the box</button>
+        <button class="btn" type="button" id="cat-ten">Open 100 boxes</button>
+      </div>
+      <p class="say" id="cat-say" aria-live="polite">Box closed. On paper, the cat is awake and asleep.</p>
+      <p>Schrödinger thought this up in 1935 to show how odd the theory was, and in his version the cat fared worse. In real life the air, the box and the cat's own warmth are constantly “measuring” the atom, so the blend is gone long before you lift the lid. That leaking away is called <button class="t" data-t="decoherence">decoherence</button>.</p>
+    </div>
+  </figure>
+
+  <figure class="fig split rev">
+    <canvas id="c-bloch" class="stage sq" role="img" tabindex="0" aria-label="A sphere with an arrow showing the state of a qubit. Drag, or use the arrow keys, to move the arrow."></canvas>
+    <div class="side">
+      <h3>A blend you can hold: the qubit</h3>
+      <p>An ordinary bit is 0 or 1. A <button class="t" data-t="qubit">qubit</button> can point anywhere on this sphere: 0 at the top, 1 at the bottom, blends everywhere else. The closer the arrow is to a pole, the likelier that answer. Drag it.</p>
+      <div class="odds" id="bl-odds"><i></i><span id="bl-p0">0: 50%</span><span id="bl-p1">1: 50%</span></div>
+      <div class="row">
+        <button class="btn solid" type="button" id="bl-meas">Measure once</button>
+        <button class="btn" type="button" id="bl-many">Prepare and measure 100</button>
+      </div>
+      <div class="row small">
+        <button class="btn" type="button" data-bl="0,0">Point at 0</button>
+        <button class="btn" type="button" data-bl="90,0">Even blend</button>
+        <button class="btn" type="button" data-bl="180,0">Point at 1</button>
+      </div>
+      <p class="say" id="bl-say" aria-live="polite">Even blend. A measurement is a fair coin toss.</p>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>It is tempting to think the qubit was secretly 0 or 1 all along and we just didn't know. Experiments rule that simple story out. The two halves of a blend can interfere with each other, exactly like the ripples behind the two slits, and hidden plain answers can't do that.</p>
+      <p><strong>After a measurement, the blend is gone.</strong> The arrow has jumped to a pole. Measure again and you get the same answer every time.</p>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">|ψ⟩ = α|0⟩ + β|1⟩</p>
+      <p>A qubit's state. The numbers <i class="m">α</i> and <i class="m">β</i> say how much of each answer is in the blend. The chance of reading 0 is |α|² and the chance of reading 1 is |β|², so the two squares add up to 1.</p>
+      <p>On the sphere, tilting the arrow by an angle <i class="m">θ</i> from the top gives a cos²(θ/2) chance of reading 0. Turning it around the equator changes the timing between the halves, which shows up only when they interfere.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 532 nm ============ -->
+<section class="ch" id="uncertainty" data-nm="532" data-name="Sharpen one, blur another">
+  <header class="head">
+    <h2>Sharpen one thing, blur another</h2>
+    <p class="idea">Pin down where a particle is and its speed becomes vague. Pin down its speed and its place becomes vague. This is not about clumsy tools. A wave can't have both at once.</p>
+    <p class="lit">Lit at 532 nm, the green laser pointer.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-unc" class="stage tall" role="img" aria-label="Two linked curves. The upper shows where the particle might be, the lower shows how fast it might be going. Narrowing one widens the other."></canvas>
+    <div class="ctl">
+      <label for="un-s" class="rg wide"><span>How tightly you pin down the place</span><output id="un-s-o" for="un-s">loosely</output><input type="range" id="un-s" min="0" max="100" value="42"></label>
+      <button class="btn solid" type="button" id="un-go">Let it go</button>
+      <button class="btn" type="button" id="un-hear">Hear this wave</button>
+      <p class="say" id="un-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body flip">
+    <div class="prose">
+      <p>You can hear this rule. A long, steady note has a clear pitch, but you can't say <em>when</em> it happened. A sharp click has a clear moment, but no pitch. Sound is a wave, and it makes the same trade.</p>
+      <p>A particle's wavelength sets its momentum, which is its mass times its speed. To have one exact momentum, the wave must repeat forever, spread everywhere. To be in one exact place, it must be a spike, which is a mix of every wavelength.</p>
+      <p>Squeeze an electron into a tiny space and it fights back with high speeds. <strong>That push is why atoms don't collapse.</strong></p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="un-s=95;!un-hear">Pin it down hard, then listen</button> All click, no note. The speed curve is now almost flat.</li>
+        <li><button type="button" data-set="un-s=8;!un-hear">Let it spread, then listen</button> A clear pitch, at no clear time.</li>
+        <li><button type="button" data-set="un-s=85;!un-go">Pin it down and let go</button> So many possible speeds that the cloud bursts apart.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">Δx · Δp ≥ ħ / 2</p>
+      <p>The spread in position times the spread in momentum can never be smaller than this tiny number, about 5 × 10<sup>−35</sup> in everyday units. The smooth bell-shaped wave in the figure sits exactly at the limit. Nothing can do better.</p>
+      <p>The two curves are linked by a Fourier transform, the same maths that splits music into notes.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 500 nm ============ -->
+<section class="ch" id="tunnelling" data-nm="500" data-name="Through the wall">
+  <header class="head">
+    <h2>Sometimes you go through the wall</h2>
+    <p class="idea">Roll a marble at a hill that is too tall and it always rolls back. Send an electron, and now and then it is simply found on the other side. This is <button class="t" data-t="tunnelling">tunnelling</button>.</p>
+    <p class="lit">Lit at 500 nm, where sunlight is strongest. The Sun needs tunnelling to shine.</p>
+  </header>
+
+  <figure class="fig bleed">
+    <canvas id="c-tun" class="stage wide" role="img" aria-label="A wave packet travels to the right and meets a barrier. Most of it bounces back and a small part continues on the far side."></canvas>
+    <div class="ctl">
+      <label for="tu-v" class="rg"><span>Wall height</span><output id="tu-v-o" for="tu-v">7.0 eV</output><input type="range" id="tu-v" min="6" max="12" step="0.1" value="7"></label>
+      <label for="tu-w" class="rg"><span>Wall thickness</span><output id="tu-w-o" for="tu-w">0.15 nm</output><input type="range" id="tu-w" min="0.05" max="0.5" step="0.01" value="0.15"></label>
+      <button class="btn solid" type="button" id="tu-fire">Send another</button>
+      <p class="say" id="tu-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>A wave doesn't stop dead at a wall. It fades inside it. If the wall is thin enough, a little of the wave is still left at the far side, and that means a small but real chance of finding the particle there.</p>
+      <p>The electron doesn't drill a hole or borrow a ladder, and it loses no energy on the way.</p>
+      <p>Thickness matters enormously. Make the wall a little thicker and the odds collapse. Microscopes use this: they hold a needle just above a surface, and the trickle of tunnelling electrons reveals bumps as small as a single atom.</p>
+      <p>In the Sun, hydrogen nuclei repel each other too strongly to touch. They fuse only because, once in a very long while, one tunnels through. <strong>No tunnelling, no sunlight.</strong></p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="tu-v=6;tu-w=0.06;!tu-fire">A thin, low wall</button> Most of the wave sails through.</li>
+        <li><button type="button" data-set="tu-v=10;tu-w=0.45;!tu-fire">A thick, high wall</button> Almost nothing. Still not quite nothing.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">T ≈ e<sup>−2κw</sup>, κ = √(2m(V − E)) / ħ</p>
+      <p>The chance <i class="m">T</i> of getting through shrinks exponentially with the wall's thickness <i class="m">w</i>. The electron here has energy <i class="m">E</i> = 5 eV, and the wall's height is <i class="m">V</i>.</p>
+      <p>The animation is not a drawing. Your browser is solving Schrödinger's equation at 1,400 points, several times per frame.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 486 nm ============ -->
+<section class="ch" id="exclusion" data-nm="486" data-name="No two share a seat">
+  <header class="head">
+    <h2>No two electrons share a seat</h2>
+    <p class="idea">Electrons are strict about personal space. Each orbital has two seats, one for each direction of <button class="t" data-t="spin">spin</button>, and when they are full the next electron must go higher. That one rule builds the whole periodic table.</p>
+    <p class="lit">Lit at 486 nm, hydrogen's blue-green line.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-pauli" class="stage" role="img" aria-label="Rows of seats at rising energy. Electrons fill them from the bottom, two to a seat pair, pointing up and down."></canvas>
+    <div class="ptable" id="pt" role="group" aria-label="First 36 elements. Choose one to fill its seats."></div>
+    <div class="ctl">
+      <label for="pa-z" class="rg wide"><span>Number of electrons</span><output id="pa-z-o" for="pa-z">10, neon</output><input type="range" id="pa-z" min="1" max="36" value="10"></label>
+      <label class="sw"><input type="checkbox" id="pa-off"><span>Switch the rule off</span></label>
+      <p class="say" id="pa-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body flip">
+    <div class="prose">
+      <p>Spin is a built-in quantum property, a bit like a tiny magnet that can only point up or down when you check it. Nothing is really spinning.</p>
+      <p>Wolfgang Pauli's rule from 1925 says that no two electrons in an atom can match in everything. So they stack up, shell by shell. <strong>The outermost few decide how an atom behaves</strong>, which is why elements in the same column of the table act alike.</p>
+      <p>The same rule is why matter takes up room. Push your hand on a table and its electrons refuse to pile into states that yours already fill.</p>
+      <p>Not everything is so fussy. Photons love to be in the same state. Get enough of them doing so and you have a laser, which is where we go next.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="pa-off=0;pa-z=10">Fill up neon</button> Every seat taken, nothing sticking out. Neon hardly reacts with anything.</li>
+        <li><button type="button" data-set="pa-off=0;pa-z=11">Add one more</button> Sodium has one lonely outer electron and is so keen to lose it that a lump can explode in water.</li>
+        <li><button type="button" data-set="pa-z=26;pa-off=1">Switch the rule off</button> Everything falls to the bottom. No chemistry, no solid objects, no you.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">ψ(a, b) = −ψ(b, a)</p>
+      <p>Swap two electrons and their shared wave changes sign. If both were in the same state, swapping them would change nothing, so the wave would have to equal minus itself. The only number that does is zero: it can't happen.</p>
+      <p>Particles that follow this are called fermions. Particles like photons keep the same sign when swapped, and are called bosons.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 450 nm ============ -->
+<section class="ch vivid" id="everyday" data-nm="450" data-name="Before breakfast">
+  <header class="head">
+    <h2>You used all of this before breakfast</h2>
+    <p class="idea">Quantum physics isn't waiting for the future. The screen you are reading this on is full of it.</p>
+    <p class="lit">Lit at 450 nm, the blue LED that made white LED lamps possible.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-laser" class="stage wide" role="img" aria-label="Inside a laser: atoms between two mirrors. Photons passing excited atoms set off identical copies, and a beam builds up."></canvas>
+    <div class="ctl">
+      <label for="la-p" class="rg wide"><span>Power pumped in</span><output id="la-p-o" for="la-p">30%</output><input type="range" id="la-p" min="0" max="100" value="30"></label>
+      <p class="say" id="la-say" aria-live="polite"></p>
+    </div>
+    <figcaption>Inside a laser. A photon passing an excited atom sets off a second, identical photon. Two mirrors send them back and forth to make more. One mirror leaks a little, and that leak is the beam.</figcaption>
+  </figure>
+
+  <dl class="uses">
+    <div><dt>Your screen</dt><dd>Each LED pixel is an electron dropping one step on a ladder built to give exactly the colour wanted. <a href="#atoms">Atoms climb ladders</a></dd></div>
+    <div><dt>The chip inside</dt><dd>Billions of transistors, each a switch designed around how electron waves behave in silicon. In flash memory, charge is written by tunnelling. <a href="#tunnelling">Through the wall</a></dd></div>
+    <div><dt>The camera</dt><dd>Every pixel is the photoelectric effect at work: one photon in, one electron freed and counted. Solar panels do the same on a roof. <a href="#quanta">Energy comes in lumps</a></dd></div>
+    <div><dt>The map</dt><dd>GPS satellites carry atomic clocks. A second is defined as 9,192,631,770 beats of the wave that flips a caesium atom between two levels. <a href="#atoms">Atoms climb ladders</a></dd></div>
+    <div><dt>The hospital scan</dt><dd>MRI tips the spins of hydrogen nuclei in your body and listens as they swing back. <a href="#exclusion">Spin</a></dd></div>
+    <div><dt>The internet</dt><dd>Laser light in glass fibre carries nearly all traffic between continents. <a href="#c-laser">Lasers</a></dd></div>
+  </dl>
+</section>
+
+<!-- ============ 405 nm ============ -->
+<section class="ch" id="entanglement" data-nm="405" data-name="Far apart, in step">
+  <header class="head">
+    <h2>Far apart, still in step</h2>
+    <p class="idea">Two particles can share a single wavefunction. Measure one, and you know at once what the other will show, however far away it is. This is <button class="t" data-t="entanglement">entanglement</button>.</p>
+    <p class="lit">Lit at 405 nm, the violet laser labs use to make entangled pairs.</p>
+  </header>
+
+  <figure class="fig bleed">
+    <canvas id="c-ent" class="stage wide" role="img" aria-label="A source sends pairs of photons to two distant filters, Asha's on the left and Ben's on the right. Each either passes or is blocked."></canvas>
+    <div class="ctl">
+      <label for="en-a" class="rg"><span>Asha's filter</span><output id="en-a-o" for="en-a">0°</output><input type="range" id="en-a" min="-90" max="90" step="5" value="0"></label>
+      <label for="en-b" class="rg"><span>Ben's filter</span><output id="en-b-o" for="en-b">0°</output><input type="range" id="en-b" min="-90" max="90" step="5" value="0"></label>
+      <button class="btn" type="button" id="en-lots">Send 1,000 pairs</button>
+      <dl class="tally" id="en-tally">
+        <div><dt>Asha's photon passes</dt><dd id="en-ta">–</dd></div>
+        <div><dt>Ben's photon passes</dt><dd id="en-tb">–</dd></div>
+        <div><dt>They agree</dt><dd id="en-ts">–</dd></div>
+      </dl>
+      <p class="say" id="en-say" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="body">
+    <div class="prose">
+      <p>Each photon meets a filter and either passes or doesn't. On her own, Asha sees a coin toss. So does Ben. But set both filters to the same angle and their coin tosses match, every single time.</p>
+      <p>Maybe each pair simply agreed on its answers before leaving, like a pair of gloves split between two boxes? Einstein hoped for something of the kind. In 1964 John Bell found a way to check, and experiments have ruled it out. The 2022 Nobel Prize went to the people who did them.</p>
+      <p><strong>You can't use this to send a message.</strong> Asha can't choose her result, so Ben only ever sees noise. The pattern appears later, when they compare notes in the ordinary way.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="en-a=30;en-b=30;!en-lots">Same angle</button> Both sides random, and always in agreement.</li>
+        <li><button type="button" data-set="en-a=0;en-b=90;!en-lots">Right angles</button> They never agree. That is a perfect link too.</li>
+        <li><button type="button" data-set="en-a=0;en-b=45;!en-lots">Halfway, 45° apart</button> The link disappears completely.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig split game">
+    <canvas id="c-game" class="stage" role="img" aria-label="Win rates over many rounds. The best ordinary plan settles near 75 percent, the entangled pair near 85 percent."></canvas>
+    <div class="side">
+      <h3>The game that proves it</h3>
+      <p>Asha and Ben are in separate rooms. A referee tosses a coin for each of them, and each must answer yes or no without talking. They win if their answers match, <strong>except</strong> when both coins are heads. Then they must differ.</p>
+      <p>However cleverly they plan, no team can win more than 75% of the time in the long run. A team sharing entangled pairs wins about 85%. No list of answers agreed in advance can do that.</p>
+      <div class="row">
+        <button class="btn solid" type="button" id="ga-run">Play 300 rounds</button>
+        <button class="btn" type="button" id="ga-reset">Start over</button>
+      </div>
+      <p class="say" id="ga-say" aria-live="polite">Two teams, same referee. Ready when you are.</p>
+    </div>
+  </figure>
+
+  <div class="body solo">
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</p>
+      <p>The shared state of the pair. Neither photon has a state of its own, only the two together. The chance that they agree is cos²(a − b), where <i class="m">a</i> and <i class="m">b</i> are the filter angles.</p>
+      <p>In the game, Asha uses 0° or 45° and Ben uses 22.5° or −22.5°, depending on their coins. That wins with probability cos²(22.5°) = 85.4%. The limit of 75% for ordinary teams is a form of Bell's inequality, known as CHSH.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 370 nm ============ -->
+<section class="ch uv" id="computing" data-nm="370" data-name="Computing with maybes">
+  <header class="head">
+    <h2>Computing with waves of maybe</h2>
+    <p class="idea">A quantum computer doesn't try every answer at once and read out the best. It makes the waves for wrong answers cancel and the wave for the right one grow. Then it looks.</p>
+    <p class="lit">Lit at 370 nm, ultraviolet. It is used to control the ytterbium ions in some quantum computers, and your eyes can't see it.</p>
+  </header>
+
+  <figure class="fig">
+    <canvas id="c-gro" class="stage" role="img" aria-label="Sixteen bars, one for each box. Each step of the search makes the bar of the prize box grow and the others shrink."></canvas>
+    <div class="ctl">
+      <button class="btn solid" type="button" id="gr-amp">Amplify</button>
+      <button class="btn" type="button" id="gr-look">Look inside</button>
+      <button class="btn" type="button" id="gr-reset">Hide the prize again</button>
+      <p class="say" id="gr-say" aria-live="polite"></p>
+    </div>
+    <figcaption>A prize is in one of 16 boxes. Opening boxes one at a time takes about eight tries on average. This is Grover's search from 1996, and it needs three steps.</figcaption>
+  </figure>
+
+  <div class="body flip">
+    <div class="prose">
+      <p>Every box starts with the same small wave. Each step has two moves. First, the prize's wave is turned upside down, which changes no odds at all. Then every wave is mirrored about the average. The one that was upside down shoots up, and the others shrink.</p>
+      <p>Three steps gives a 96% chance of finding the prize. A fourth step makes it <em>worse</em>, because the waves overshoot. Timing is everything.</p>
+      <p>Real machines exist today, with their qubits held in cold circuits, trapped ions or clouds of atoms. They are still small and easily disturbed. They won't replace your laptop. The best hopes are for simulating molecules and materials, and for a few special problems such as factoring huge numbers, which is why the world is already switching to new codes.</p>
+    </div>
+    <div class="try">
+      <h3>Try this</h3>
+      <ul>
+        <li><button type="button" data-set="!gr-reset;!gr-look">Look straight away</button> One chance in sixteen. No better than guessing.</li>
+        <li><button type="button" data-set="!gr-reset;!gr-three">Amplify three times</button> Then look. You will nearly always win.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>The maths, if you want it</summary>
+      <p class="eq">k ≈ (π/4) √N</p>
+      <p>The number of steps <i class="m">k</i> grows with the square root of the number of boxes <i class="m">N</i>. For a million boxes, that is about 785 steps in place of half a million tries.</p>
+      <p>The bars show amplitudes, which can be negative. Square a bar to get the chance of finding the prize there.</p>
+    </details>
+  </div>
+</section>
+
+<div class="blend prism" aria-hidden="true"></div>
+
+<!-- ============ all of them ============ -->
+<section class="ch white" id="unknown" data-nm="all" data-name="What nobody knows">
+  <header class="head">
+    <h2>Add every colour and you get white</h2>
+    <p class="idea">That is the end of the spectrum, and the end of what physicists agree on. The equations have passed every test for a century. What they <em>mean</em> is still open.</p>
+  </header>
+  <div class="views">
+    <h3>One measurement, four stories</h3>
+    <p class="views-lead">Before: a wave spread over many places. After: one dot. What happened in between?</p>
+    <div class="view-grid">
+      <article><canvas data-view="collapse" aria-hidden="true"></canvas><h4>It collapsed</h4><p>The Copenhagen view. Measuring turns possibilities into one fact. Don't ask what the wave was “really” doing before that.</p></article>
+      <article><canvas data-view="branch" aria-hidden="true"></canvas><h4>It all happened</h4><p>Many worlds. The wave never collapses. Every outcome occurs, each in its own branch, and you are in one of them.</p></article>
+      <article><canvas data-view="pilot" aria-hidden="true"></canvas><h4>It was there all along</h4><p>Pilot waves. The particle always had a place, and the wave steered it. The price: distant things influence each other instantly.</p></article>
+      <article><canvas data-view="hits" aria-hidden="true"></canvas><h4>It happens by itself</h4><p>Spontaneous collapse. Waves shrink at random, rarely for one particle but almost instantly for something as big as a cat. This one can be tested, and people are trying.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="ch white" id="quiz" data-minor="True or false">
+  <header class="head">
+    <h2>True or false?</h2>
+    <p class="idea">Seven things people say about quantum physics. Some are right.</p>
+  </header>
+  <div class="quiz" id="quiz-box" aria-live="polite"></div>
+</section>
+
+<section class="ch white" id="timeline" data-minor="Timeline">
+  <header class="head">
+    <h2>How we found out</h2>
+    <div class="row">
+      <button class="btn" type="button" id="tl-prev">Earlier</button>
+      <button class="btn" type="button" id="tl-next">Later</button>
+    </div>
+  </header>
+  <ol class="tl" id="tl" tabindex="0" aria-label="Timeline, scrolls sideways"></ol>
+</section>
+
+<section class="ch white" id="words" data-minor="Glossary">
+  <header class="head"><h2>Words worth keeping</h2></header>
+  <dl class="gloss" id="gloss"></dl>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <h2>Keep going</h2>
+    <ul>
+      <li><a href="https://www.feynmanlectures.caltech.edu/III_toc.html">The Feynman Lectures, volume III</a>, free to read. Still the best start with real maths.</li>
+      <li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=quantum-phenomena">PhET simulations</a> from the University of Colorado, for more to play with.</li>
+      <li><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/">MIT's Quantum Physics I</a>, a full first course on video.</li>
+      <li><a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/">The 2022 Nobel Prize explained</a>, on how entanglement was tested.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What is real in the animations</h2>
+    <p>The electron clouds, the double-slit pattern, the tunnelling wave, the entangled results and the search are calculated from the actual equations. The metal, the laser and the ladder spacing are simplified so you can see what is going on. The cat is fine.</p>
+  </div>
+</footer>
+
+<div class="pop" id="pop" popover></div>
+
+<script src="js/physics.js"></script>
+<script src="js/core.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/zoom.js"></script>
+<script src="js/quanta.js"></script>
+<script src="js/atoms.js"></script>
+<script src="js/slits.js"></script>
+<script src="js/wave.js"></script>
+<script src="js/superposition.js"></script>
+<script src="js/uncertainty.js"></script>
+<script src="js/tunnelling.js"></script>
+<script src="js/exclusion.js"></script>
+<script src="js/laser.js"></script>
+<script src="js/entanglement.js"></script>
+<script src="js/grover.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
