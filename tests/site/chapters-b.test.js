@@ -51,6 +51,14 @@ test('seats: the right electrons in the right places for all 36 elements', opts,
 });
 
 test('laser: nothing without power, no beam when weak, more power means more light, and a steady caption', opts, async () => {
+  /* a new page: the beam is already there when the reader arrives, and warming up is quick */
+  const p = await site.open({ still: true, gl: false, at: '#quiz' });
+  const [say, ms, kept] = await p.evaluate(() => {
+    const L = T.sim('c-laser'), warm = L.resize; let ms = 0;
+    L.was = null; const t = performance.now(); warm.call(L); ms = performance.now() - t; T.run('c-laser', 1);
+    const before = L.out; L.w *= 0.7; L.resize(); T.run('c-laser', 1); return [T.say('la-say'), ms, L.out > before * 0.4];
+  });
+  assert.match(say, /faint beam/); assert.ok(ms < 400, `warming up took ${ms} ms`); assert.ok(kept, 'the beam went out when the window changed size'); assert.deepEqual(p.errors, []); await p.context().close();
   const r = await page.evaluate(() => { T.draw('c-laser'); return [0, 10, 60, 100].map(p => {
     T.set('la-p', p); T.run('c-laser', 40, 1 / 30); let sum = 0; const said = new Set();
     for (let i = 0; i < 60; i++) { T.run('c-laser', 1, 1 / 30); sum += T.sim('c-laser').out / 60; said.add(T.say('la-say')); }

@@ -7,8 +7,12 @@
     resize() {
       const G = this.geo(), n = Math.round(Q.clamp((G.x1 - G.x0) * (G.y1 - G.y0) / 3000, 36, 110));
       atoms = Array.from({ length: n }, (_, i) => ({ x: G.x0 + 24 + (G.x1 - G.x0 - 48) * ((i * 0.618034) % 1), y: G.y0 + 16 + (G.y1 - G.y0 - 32) * (i + 0.5) / n, on: Math.random() < 0.25, f: 0 }));
-      photons = []; beam = [];
-      if (!Q.reduced) for (let i = 0; i < 120; i++) this.step(1 / 30);
+      if (this.was) {
+        /* same light, new size */
+        const [w, h] = this.was;
+        for (const p of [...photons, ...beam]) { p.x *= this.w / w; p.y *= this.h / h; }
+      } else if (!Q.reduced) for (let i = 0; i < 1000; i++) this.step(1 / 30);      /* already running when it first comes into view */
+      this.was = [this.w, this.h];
     },
     step(dt) {
       /* pumping is shared among the atoms, so the beam starts at the same power on a phone and on a big screen */
