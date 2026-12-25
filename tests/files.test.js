@@ -4,7 +4,10 @@ const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(R
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
 
 test('every file the page asks for exists', () => {
-  const refs = [...html.matchAll(/(?:src|href|content)="([\w./-]+\.(?:js|css|svg|png|jpg|webmanifest))"/g)].map(m => m[1]), css = [...read('css/style.css').matchAll(/url\(\.\.\/([^)]+)\)/g)].map(m => m[1]), icons = JSON.parse(read('manifest.webmanifest')).icons.map(i => i.src);
+  /* the link preview uses the site's full address; behind it is still a file in this folder */
+  const home = html.match(/property="og:url" content="(https:\/\/[^"]+\/)"/)[1], preview = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.ok(preview.startsWith(home) && has(preview.slice(home.length)), preview); assert.ok(read('README.md').includes(home));
+  const refs = [...html.replaceAll(home, '').matchAll(/(?:src|href|content)="([\w./-]+\.(?:js|css|svg|png|jpg|webmanifest))"/g)].map(m => m[1]), css = [...read('css/style.css').matchAll(/url\(\.\.\/([^)]+)\)/g)].map(m => m[1]), icons = JSON.parse(read('manifest.webmanifest')).icons.map(i => i.src);
   assert.ok(refs.length > 25); assert.deepEqual([...refs, ...css, ...icons].filter(f => !has(f)), []);
 });
 test('the offline list matches the page exactly', () => {

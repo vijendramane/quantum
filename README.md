@@ -6,7 +6,9 @@ The page is a spectrum. Each chapter is lit by one real wavelength of light, fro
 
 ## See it
 
-Open `index.html` in a browser, or run a local server:
+**Live:** https://vijendramane.github.io/quantum/
+
+To run your own copy, open `index.html` in a browser, or start a local server:
 
 ```
 npm start        # then visit http://localhost:8000
@@ -58,10 +60,11 @@ Keyboard: `/` search, `n` and `p` next and previous chapter, `m` motion, `?` the
 - `npm test` checks the physics against known results, such as hydrogen's spectral lines and the textbook tunnelling formula, and that no file is missing. It needs Node 18 or later and nothing else.
 - `npm run test:site` opens the site in Chromium and checks that every simulation does what the text beside it says, that every feature works, and that the page holds up on small screens, without motion, WebGL, JavaScript or a network. It needs [Playwright](https://playwright.dev) and skips itself without it.
 
-## Before going public
+## Hosting
 
-- Read the Privacy and Terms text at the end of `index.html`. It is a plain-language draft, not legal advice.
-- Link previews need a full address: change `share.jpg` in the `og:image` line of `index.html` to `https://your-address/share.jpg`.
+- GitHub Pages serves the site as it is: in the repository's Settings, under Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+- If the address changes, update the two `og:` lines with a full address near the top of `index.html`, and the live link above.
+- The Privacy and Terms text at the end of `index.html` is a plain-language draft, not legal advice.
 
 Motion stays off for readers whose device asks for reduced motion, and the button in the top bar pauses it for everyone else.
 
