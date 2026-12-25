@@ -38,7 +38,7 @@ exports.start = async () => {
   });
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const url = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await playwright.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'], args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async ({ at = '', w = 1280, h = 800, init = [], still = false, context = null, gl = true, ...more } = {}) => {
     const c = context || await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', ...more }), page = await c.newPage();
     page.errors = [];

@@ -113,3 +113,47 @@ test('the error page leads home', opts, async () => {
   const c = await site.browser.newContext(), p = await c.newPage(); await p.goto(site.url + '404.html'); assert.match(await p.textContent('h1'), /Not found/); await p.click('#home'); assert.match(await p.title(), /^Quantum physics, live$/); await c.close();
 });
 });
+
+test('on a computer with no graphics card the opening still moves and its buttons answer', opts, async () => {
+  const p = await site.open({});
+  await p.waitForTimeout(1500);
+  const frame = await p.evaluate(() => new Promise(done => {
+    const d = []; let was = performance.now();
+    const f = () => { const n = performance.now(); d.push(n - was); was = n; d.length < 25 ? requestAnimationFrame(f) : done(d.sort((a, b) => a - b)[12]); };
+    requestAnimationFrame(f);
+  }));
+  assert.ok(frame < 200, `a frame takes ${Math.round(frame)} ms`);
+  await p.click('#hero-one', { timeout: 4000 });
+  assert.match(await p.textContent('#hero-say'), /^Found it/);
+  assert.deepEqual(p.errors, []); await p.context().close();
+});
+
+test('the electron cloud gets lighter on slow machines, and only on slow machines', opts, async () => {
+  const p = await site.open({ still: true, at: '#quiz' });
+  const r = await p.evaluate(() => {
+    const run = gaps => {
+      const c = new Q.Cloud(document.createElement('canvas'), { pal: {} }); c.resize = () => {}; c.scale = 0.7; c.steps = 60;
+      let t = 1000; c.watch(t); for (const g of gaps) c.watch(t += g);
+      c.gl.getExtension('WEBGL_lose_context').loseContext(); return [c.scale, c.gap];
+    };
+    const n = (k, ms) => Array(k).fill(ms);
+    return { smooth: run(n(600, 16)), away: run([...n(50, 16), 60000, ...n(50, 16), 5000, ...n(50, 16)]), hitch: run([...n(50, 16), 300, 300, ...n(200, 16)]), slow: run(n(300, 40)), crawl: run(n(30, 740)) };
+  });
+  for (const k of ['smooth', 'away', 'hitch']) assert.deepEqual(r[k], [0.7, 0], k);
+  assert.ok(r.slow[0] < 0.4, `${r.slow}`); assert.ok(r.crawl[0] <= 0.21 && r.crawl[1] > 0, `${r.crawl}`);
+  await p.context().close();
+});
+
+test('beside a visible scrollbar, panels stay on the page and nothing slides sideways', opts, async () => {
+  for (const w of [390, 1280]) {
+    const p = await site.open({ still: true, gl: false, w });
+    const r = await p.evaluate(async () => {
+      const bar = innerWidth - document.documentElement.clientWidth, left = {};
+      for (const id of ['index', 'search', 'progress', 'settings']) { const d = document.getElementById(id); id === 'index' ? document.getElementById('open-index').click() : Q.open(id); d.getAnimations({ subtree: true }).forEach(a => a.finish()); left[id] = Math.round(d.getBoundingClientRect().left); d.close(); }
+      scrollTo(300, 9000); return { bar, left, x: scrollX, stuck: Math.round(document.querySelector('.bar').getBoundingClientRect().top) };
+    });
+    assert.ok(r.bar > 0, 'this test needs a visible scrollbar'); assert.equal(r.x, 0); assert.equal(r.stuck, 0);
+    for (const [id, x] of Object.entries(r.left)) assert.ok(x >= 0, `${id} starts at ${x} px in a ${w} px window`);
+    await p.context().close();
+  }
+});

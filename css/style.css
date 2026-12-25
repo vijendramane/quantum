@@ -40,6 +40,8 @@ html{scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 html[data-size='1']{font-size:112.5%}html[data-size='2']{font-size:128%}
 html:not(.js) :is(.needs-js,.bar-b,.strip,.ctl,.try,.row button,#timeline .row,#quiz){display:none}
 .js .pages{display:none}
+/* full-width pictures are a scrollbar wider than the page: the body trims them, so nothing can slide sideways */
+html{overflow-x:hidden}
 body{margin:0;background:var(--g780);color:#fff;font:400 1.0625rem/1.6 var(--text);overflow-x:clip}
 @media(min-width:1100px){body{font-size:1.125rem}}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
@@ -89,7 +91,7 @@ sub,sup{line-height:0}
   .bar #motion::before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px}
   .bar #motion[aria-pressed=true]::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
 }
-.index{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#000;color:#fff;overflow:auto}
+.index{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;background:#000;color:#fff;overflow:auto}
 .index[open]{display:flex;flex-direction:column}
 .index-top{display:flex;flex-wrap:wrap;padding:0 calc(var(--gut) - 14px);min-height:var(--bar)}
 .index-top #close-index{margin-left:auto}
@@ -353,7 +355,7 @@ linear-gradient(to bottom,var(--g370),oklch(.15 .065 295/0) 36%,rgb(255 255 255/
 .found-it{animation:found 2.4s ease-out}
 
 /* ---------- side panels ---------- */
-.sheet{--p:clamp(22px,3.4vw,44px);position:fixed;inset:0 0 0 auto;margin:0;border:0;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;padding:0 var(--p) 60px;background:var(--ground);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.sheet{--p:clamp(22px,3.4vw,44px);position:fixed;inset:0 0 0 auto;margin:0;border:0;width:min(620px,100%);max-width:none;height:100dvh;max-height:none;padding:0 var(--p) 60px;background:var(--ground);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .sheet:is([data-nm='589'],[data-nm=all]){color-scheme:light}
 .sheet[open]{animation:slide .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes slide{from{translate:60px 0;opacity:0}}

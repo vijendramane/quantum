@@ -122,6 +122,7 @@ void main(){
   }
   Q.program = program;
 
+  const LOW = 0.21;   /* smallest share of the full resolution */
   class Cloud {
     constructor(canvas, { ink = false, gain = 6, pal, maxPoints = 6000 }) {
       Object.assign(this, { canvas, ink, gain, pal, maxPoints });
@@ -130,9 +131,12 @@ void main(){
       this.wt = [1, 0]; this.phase = 0; this.cut = 0; this.spot = [0, 0, 0, 0];
       this.yaw = 0.6; this.pitch = 0.25; this.zoom = 1; this.off = [0, 0];
       this.points = new Float32Array(maxPoints * 4); this.np = 0; this.head = 0; this.dirtyPts = false;
-      this.scale = 0.7; this.steps = 60; this.slow = 0; this.frames = 0;
+      this.scale = 0.7; this.steps = 60; this.slow = 0; this.frames = 0; this.long = 0; this.heavy = 0; this.gap = 0;
       const gl = this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
       if (!gl) { this.g = canvas.getContext('2d'); return; }
+      /* no graphics card, so the main processor draws everything: start at the lightest setting */
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '')) { this.scale = LOW; this.steps = 30; }
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
       canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.setup(); this.upload(); this.resize(); });
       this.setup();
@@ -228,19 +232,28 @@ void main(){
       }
       this.fresh = true;
     }
-    /* Drop resolution on slow graphics chips until frames keep up. */
+    /* Drop resolution on slow graphics chips until frames keep up. If the lowest is still
+       too much, draw less often, so the buttons beside the cloud stay quick. */
     watch(now) {
       const dt = now - (this.lastNow || now); this.lastNow = now;
-      if (dt <= 0 || dt > 400) return;
-      this.slow = this.slow * 0.93 + dt * 0.07;
-      if (++this.frames > 45 && this.slow > 27 && this.scale > 0.26) {
-        this.scale *= 0.74; this.steps = Math.max(30, this.steps - 9); this.frames = 0; this.slow = 16; this.resize();
-      }
+      /* one long gap is the reader coming back to this part of the page; several in a row are a slow machine */
+      this.long = dt > 400 ? this.long + 1 : 0;
+      if (dt <= 0 || this.long === 1) return;
+      this.slow = this.slow * 0.93 + Math.min(dt, 80) * 0.07;
+      this.heavy = dt > 100 ? this.heavy + 1 : 0;
+      if (!(this.heavy > 3 || ++this.frames > 45 && this.slow > 27)) return;
+      this.heavy = this.frames = 0; this.slow = 16;
+      if (this.scale > LOW) { this.scale = Math.max(LOW, this.scale * 0.74); this.steps = Math.max(30, this.steps - 9); this.resize(); }
+      else this.gap = Math.min(250, this.gap + 60);
     }
     draw(now, live) {
       if (!this.gl) return this.flat();
       if (this.lost || !this.bw) return;
-      if (live) this.watch(performance.now());
+      if (live) {
+        const t = performance.now(); this.watch(t);
+        if (this.gap && !this.fresh && t - this.drawn < this.gap) return;
+        this.drawn = t;
+      }
       const gl = this.gl, P = this.pal, R = this.rotation().flat(), v3 = c => c.map(v => v / 255);
       const passes = live ? 1 : 10;
       gl.disable(gl.BLEND);
